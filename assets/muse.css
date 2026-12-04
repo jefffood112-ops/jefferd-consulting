@@ -701,10 +701,10 @@ body:has(> #strategy) > .svc-process { background-color: var(--bg); }
 .bt-root { text-align: center; padding-bottom: 22px; border-bottom: 1px solid var(--accent); }
 .bt-root b { display: block; font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: .06em; }
 .bt-root span { font-size: 12.5px; color: var(--ink-2); }
-.bt-groups { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; margin-top: 22px; }
+.bt-groups { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; margin-top: 22px; }
 .bt-group { display: flex; flex-direction: column; gap: 10px; }
-.bt-group:first-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.bt-group:first-child .bt-label { grid-column: 1 / -1; }
+.bt-group.bt-taimi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bt-group.bt-taimi .bt-label { grid-column: 1 / -1; }
 .bt-label { font-size: 12.5px; letter-spacing: .08em; color: var(--accent); margin-bottom: 2px; }
 .bt-group a { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink); text-align: center; transition: border-color .2s, color .2s; }
 .bt-group a small { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 11.5px; letter-spacing: .08em; color: var(--ink-2); }
@@ -713,7 +713,7 @@ body:has(> #strategy) > .svc-process { background-color: var(--bg); }
 @media (max-width: 560px) {
   .brand-tree { padding: 22px 18px; }
   .bt-groups { grid-template-columns: 1fr; }
-  .bt-group:first-child { grid-template-columns: 1fr; }
+  .bt-group.bt-taimi { grid-template-columns: 1fr; }
 }
 
 /* about.html */
