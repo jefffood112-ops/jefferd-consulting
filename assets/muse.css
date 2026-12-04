@@ -7,22 +7,22 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Shared brand palette. Legacy names below remain aliases for every page. */
-  --color-bg-primary: #F8F9F6;
-  --color-bg-secondary: #F4F3F0;
-  --color-accent: #806154;
-  --color-dark: #1A2124;
-  --color-text-primary: #1A2124;
-  --color-text-secondary: #5F605D;
-  --color-text-light: #F8F9F6;
-  --color-divider: rgba(128, 97, 84, 0.16);
+  /* Shared brand palette（2026-12 改為暖米白＋深土色，業主指定）. Legacy names below remain aliases for every page. */
+  --color-bg-primary: #F7F3EB;
+  --color-bg-secondary: #EEE6D9;
+  --color-accent: #8C6A50;
+  --color-dark: #3A291D;
+  --color-text-primary: #3A291D;
+  --color-text-secondary: #6B5B4D;
+  --color-text-light: #F7F3EB;
+  --color-divider: rgba(58, 41, 29, 0.14);
   --color-border-hover: rgba(128, 97, 84, 0.45);
-  --color-dark-secondary: rgba(248, 249, 246, 0.68);
+  --color-dark-secondary: rgba(247, 243, 235, 0.72);
   --color-button-border: rgba(128, 97, 84, 0.28);
-  --color-dark-button-border: rgba(248, 249, 246, 0.45);
-  --color-dark-list: rgba(248, 249, 246, 0.72);
+  --color-dark-button-border: rgba(247, 243, 235, 0.45);
+  --color-dark-list: rgba(247, 243, 235, 0.72);
   --color-accent-muted: rgba(128, 97, 84, 0.68);
-  --color-card: #FFFFFF;
+  --color-card: #FBF8F2;
   --color-card-border: rgba(128, 97, 84, 0.15);
 
   --bg: var(--color-bg-primary);
@@ -759,3 +759,32 @@ body:has(> #strategy) > .svc-process { background-color: var(--bg); }
 .pl-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .pl-link:hover { color: var(--accent); border-color: var(--accent); }
 .contact-more { scroll-margin-top: 66px; }
+
+/* ============================================================
+   視覺改版（2026-12）：明體大標、柔和動畫
+   參考方向：暖米白底＋深土色字，標題用明體一般字重放大
+   ============================================================ */
+:root { --ease: cubic-bezier(.25, 0, 0, 1); }
+h2.sec-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+.page-hero h1 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.4; letter-spacing: .01em; }
+.cta-band h2, .case-next h2, .case-block h2, .bd-text h2 { font-family: 'Noto Serif TC', serif; font-weight: 500; }
+.service-card h3, .case-card .cc-name, .value-item h3 { font-weight: 500; }
+
+/* 動畫：淡入加輕微上移，時間與曲線統一 */
+.reveal.reveal-ready { transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.btn, .nav-cta, a { transition-timing-function: var(--ease); }
+.case-card .cc-img img, .brand-card .bc-visual, .bd-photo img.bd-visual { transition: transform .9s var(--ease); }
+.brand-card:hover .bc-visual, .brand-detail:hover .bd-visual { transform: scale(1.03); }
+/* 導覽列：往下捲時加陰影線、往下捲隱藏、往上捲出現（由 site.js 加 class） */
+#nav { transition: transform .45s var(--ease), border-color .3s; }
+body.nav-hidden:not(.nav-open) #nav { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  #nav { transition: none; }
+  body.nav-hidden #nav { transform: none; }
+}

@@ -29,6 +29,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 導覽列：往下捲時收起、往上捲時出現
+  var lastY = window.scrollY;
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY;
+      document.body.classList.toggle('nav-scrolled', y > 40);
+      if (Math.abs(y - lastY) > 6) {
+        document.body.classList.toggle('nav-hidden', y > lastY && y > 400);
+        lastY = y;
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+
   var revealElements = document.querySelectorAll('.reveal');
 
   // Progressive enhancement: older browsers that do not support
