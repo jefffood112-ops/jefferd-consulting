@@ -306,3 +306,33 @@
 .home-page #footer .ft-col a:hover { color: var(--accent); }
 
 .home-page .case-card:hover { border-color: var(--color-border-hover); }
+
+/* ── 企業官網改版（2026-12）：兩條事業線、顧問主張移到第二屏 ── */
+.home-page .home-pillars { background-color: var(--bg); }
+.home-page .home-pillars .section-head { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 14px 40px; }
+.home-page .home-pillars .section-head .eyebrow { grid-column: 1 / -1; margin: 0; }
+.home-page .home-pillars .section-head h2 { grid-column: span 7; }
+.home-page .home-pillars .section-head p.lead { grid-column: span 5; margin-top: 8px !important; font-size: 15px; }
+.pillar-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+.pillar { padding-top: 28px; border-top: 1px solid var(--accent); display: flex; flex-direction: column; }
+.pillar .pl-n { font-family: 'Cormorant Garamond', serif; font-size: 34px; line-height: 1; color: var(--accent); }
+.pillar h3 { font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 500; margin-top: 24px; }
+.pillar p { margin-top: 14px; font-size: 15px; line-height: 1.95; color: var(--ink-2); flex: 1; }
+.home-page .home-consult { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 24px 48px; padding-bottom: 64px; margin-bottom: 64px; border-bottom: 1px solid var(--line); }
+.home-page .home-consult > :first-child { grid-column: span 5; }
+.home-page .home-consult > :last-child { grid-column: span 7; }
+.home-page .home-consult .eyebrow { font-style: normal; font-family: 'Noto Sans TC', sans-serif; font-size: 13px; letter-spacing: .04em; }
+.home-page .home-consult h2 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.45; }
+.home-page .home-consult p.lead { font-size: 15px; }
+.home-page .home-consult .hero-cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .home-page .home-pillars .section-head { grid-template-columns: minmax(0,1fr); }
+  .home-page .home-pillars .section-head :is(h2, p.lead) { grid-column: 1 / -1; }
+  .home-page .home-consult { grid-template-columns: minmax(0,1fr); padding-bottom: 48px; margin-bottom: 48px; }
+  .home-page .home-consult > * { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 620px) {
+  .pillar-grid { grid-template-columns: 1fr; gap: 36px; }
+  .pillar h3 { font-size: 23px; }
+  .home-page .home-consult .hero-cta .btn { padding-inline: 16px; flex: 1 1 auto; }
+}

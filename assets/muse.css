@@ -676,3 +676,86 @@ body:has(> .brand-detail) > .page-hero { background-color: var(--bg-2); }
 #footer { background-color: var(--bg-2); }
 #footer .ft-brand .serif, #footer .ft-col h4 { color: var(--ink); }
 #footer .ft-col a:hover { color: var(--accent); }
+
+/* ============================================================
+   企業官網擴充（2026-12）：關於傑弗德、加入我們、品牌總覽、服務頁優勢
+   只使用上方 :root 已定義的顏色與字體
+   ============================================================ */
+.value-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+.value-item { padding-top: 24px; border-top: 1px solid var(--accent); }
+.value-item .vi-n { font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1; color: var(--accent); }
+.value-item h3 { margin-top: 18px; font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 500; line-height: 1.5; }
+.value-item .vi-sub { margin-top: 8px; font-size: 13px; letter-spacing: .04em; color: var(--accent); }
+.value-item p:not(.vi-sub) { margin-top: 12px; font-size: 15px; line-height: 1.95; color: var(--ink-2); }
+@media (max-width: 760px) { .value-grid { grid-template-columns: 1fr; gap: 36px; } }
+.svc-process, .svc-partner, .svc-why { scroll-margin-top: 86px; }
+body:has(> #strategy) > .svc-process { background-color: var(--bg); }
+.value-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.value-grid.three .value-item h3 { margin-top: 0; }
+@media (max-width: 860px) { .value-grid.three { grid-template-columns: 1fr; gap: 32px; } }
+
+/* brands.html：臺米品牌宇宙與品牌架構 */
+.brand-universe { background-color: var(--bg-2); }
+.bu-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.brand-tree { background: var(--bg); border: 1px solid var(--line); padding: 32px; }
+.bt-root { text-align: center; padding-bottom: 22px; border-bottom: 1px solid var(--accent); }
+.bt-root b { display: block; font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: .06em; }
+.bt-root span { font-size: 12.5px; color: var(--ink-2); }
+.bt-groups { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; margin-top: 22px; }
+.bt-group { display: flex; flex-direction: column; gap: 10px; }
+.bt-group.bt-taimi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bt-group.bt-taimi .bt-label { grid-column: 1 / -1; }
+.bt-label { font-size: 12.5px; letter-spacing: .08em; color: var(--accent); margin-bottom: 2px; }
+.bt-group a { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink); text-align: center; transition: border-color .2s, color .2s; }
+.bt-group a small { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 11.5px; letter-spacing: .08em; color: var(--ink-2); }
+.bt-group a:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 900px) { .bu-grid { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 560px) {
+  .brand-tree { padding: 22px 18px; }
+  .bt-groups { grid-template-columns: 1fr; }
+  .bt-group.bt-taimi { grid-template-columns: 1fr; }
+}
+
+/* about.html */
+.about-toc { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.about-toc a { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.about-toc a:hover { color: var(--accent); border-color: var(--accent); }
+.about-chap { scroll-margin-top: 66px; }
+.about-split { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 64px; align-items: start; }
+.as-photo { aspect-ratio: 933 / 1400; overflow: hidden; border-radius: var(--radius); }
+.as-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about-body p { font-size: 15.5px; line-height: 2; color: var(--ink-2); }
+.about-body p + p { margin-top: 16px; }
+.as-text .about-body { margin-top: 24px; max-width: var(--reading); }
+.about-body.cols { column-count: 2; column-gap: 56px; }
+.about-body.cols p { break-inside: avoid; }
+.about-facts { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 10px 20px; font-size: 14.5px; }
+.about-facts dt { color: var(--accent); font-weight: 600; }
+.about-facts dd { color: var(--ink-2); }
+.about-facts a { color: var(--ink); text-underline-offset: 4px; }
+.mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.mv-box { background: var(--bg); border: 1px solid var(--line); padding: 40px; }
+.mv-lbl { font-size: 13px; letter-spacing: .1em; color: var(--accent); font-weight: 600; }
+.mv-box h3 { margin-top: 16px; font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 500; line-height: 1.6; }
+.mv-box p:not(.mv-lbl) { margin-top: 16px; font-size: 15px; line-height: 1.95; color: var(--ink-2); }
+.about-spirit { text-align: center; }
+.about-spirit h2 { font-size: clamp(30px, 4vw, 44px); }
+.about-spirit .sp-sub { margin-top: 12px; font-size: 16px; color: var(--accent); }
+.about-spirit .about-body { margin-top: 32px; text-align: left; }
+.cta-band .btn + .btn { margin-left: 12px; }
+@media (max-width: 860px) {
+  .about-split { grid-template-columns: 1fr; gap: 32px; }
+  .as-photo { max-width: 280px; }
+  .about-body.cols { column-count: 1; }
+  .mv-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .mv-box { padding: 28px 22px; }
+  .cta-band .btn { width: 100%; justify-content: center; }
+  .cta-band .btn + .btn { margin-left: 0; margin-top: 12px; }
+}
+
+/* 文字連結（首頁、加入我們共用） */
+.pl-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.pl-link:hover { color: var(--accent); border-color: var(--accent); }
+.contact-more { scroll-margin-top: 66px; }
