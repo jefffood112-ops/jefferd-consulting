@@ -391,6 +391,14 @@
   .sr-text { padding: 40px 22px 56px; }
   .pillars-intro { text-align: left; }
 }
+/* 直式螢幕（手機、直拿平板）：橫式照片放不進滿版直式畫面，改為照片完整顯示在上、文字在下，人物不裁切 */
+@media (max-aspect-ratio: 1/1) {
+  .home-page .hero-full { height: auto; min-height: 100svh; grid-template-rows: auto 1fr; padding-top: var(--home-nav-height); }
+  .hf-media { position: relative; inset: auto; width: 100%; }
+  .hf-media img, .hf-media video { display: block; height: auto; aspect-ratio: 1600 / 1136; animation: none; }
+  .hf-media::after { background: linear-gradient(180deg, rgba(42,29,20,0) 80%, rgba(42,29,20,.35) 100%); }
+  .hf-text { padding: 40px 24px 112px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hf-media img, .hf-media video, .hf-eyebrow, .home-page .hero-full h1, .hf-lead, .hf-cue::after { animation: none; }
 }
