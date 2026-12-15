@@ -55,21 +55,13 @@
 <link rel="stylesheet" href="assets/muse.css">
 <style>
   .contact-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-4);
-    margin-block: var(--sp-5);
-    padding: var(--sp-4);
-    border: 1px solid var(--color-card-border);
-    background: var(--color-card);
+    margin-block: var(--sp-4) var(--sp-5);
     scroll-margin-top: var(--sp-7);
   }
-  .contact-line-copy { flex: 1 1 260px; min-width: 0; }
-  .contact-line h2 { font-size: 24px; }
-  .contact-line p { margin-block: var(--sp-2); }
+  .contact-line p, .contact-line details { margin-top: var(--sp-2); }
   .contact-line-id { user-select: all; }
-  .contact-line img { display: block; width: 176px; max-width: 100%; height: auto; }
+  .contact-line summary { cursor: pointer; width: fit-content; }
+  .contact-line img { display: block; width: 176px; max-width: 100%; height: auto; margin-top: var(--sp-2); }
 </style>
 </head>
 <body class="muse">
@@ -88,7 +80,7 @@
     </nav>
   </div>
   <div class="nav-right">
-    <a href="#line" class="nav-cta active">開始相談</a>
+    <a href="https://line.me/R/ti/p/%40480glfwi" class="nav-cta active">開始相談</a>
   </div>
   <button id="ham" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
@@ -99,7 +91,7 @@
   <a href="cases.html">顧問案例</a>
   <a href="brands.html">自有品牌</a>
   <a href="careers.html">加入我們</a>
-  <a href="#line" class="mm-cta btn solid sm">開始相談</a>
+  <a href="https://line.me/R/ti/p/%40480glfwi" class="mm-cta btn solid sm">開始相談</a>
 </nav>
 
 <section class="page-hero">
@@ -107,16 +99,14 @@
     <p class="eyebrow">開始相談</p>
     <h1 class="display">先不用準備完整答案，<br>從你現在最困難的問題開始。</h1>
     <p class="lead">準備開店、正在經營品牌，或思考下一階段的成長——先讓我們了解你的品牌現況與主要問題，我們會先進行初步評估，再安排線上初談。</p>
-    <section id="line" class="contact-line" aria-labelledby="contact-line-title">
-      <div class="contact-line-copy">
-        <h2 id="contact-line-title">用 LINE 聯絡傑弗德</h2>
-        <p>用手機點下方按鈕。若你正在用電腦瀏覽，請用手機的 LINE 掃描 QR Code，或搜尋官方 LINE ID。</p>
-        <a href="https://line.me/R/ti/p/%40480glfwi" class="btn solid">加 LINE 好友</a>
-        <p>官方 LINE ID <strong class="contact-line-id">@480glfwi</strong></p>
-        <p>加好友後，請在聊天室傳送你的需求，我們會透過 LINE 回覆。</p>
-      </div>
-      <img src="assets/img/logo/line-contact-qr.png" alt="掃描 QR Code 加入傑弗德官方 LINE 好友" width="360" height="360">
-    </section>
+    <div id="line" class="contact-line">
+      <a href="https://line.me/R/ti/p/%40480glfwi" class="btn solid">加 LINE 好友</a>
+      <p>官方 LINE ID <strong class="contact-line-id">@480glfwi</strong></p>
+      <details>
+        <summary>用手機掃碼加入</summary>
+        <img src="assets/img/logo/line-contact-qr.png" alt="掃描 QR Code 加入傑弗德官方 LINE 好友" width="360" height="360">
+      </details>
+    </div>
     <figure class="page-photo"><img src="assets/img/pages/contact.jpg" alt="主廚 Jeff 在溫暖的廚房裡準備料理" width="1600" height="1067" decoding="async" fetchpriority="high"></figure>
   </div>
 </section>
@@ -146,7 +136,7 @@
         <p class="mv-lbl">媒體採訪與合作</p>
         <h3>採訪、拍攝、品牌聯名與活動合作</h3>
         <p>請透過 LINE 說明合作內容、時間與聯絡方式，我們會由專人回覆。</p>
-        <a href="#line" class="btn solid sm" style="margin-top:24px">透過 LINE 洽詢合作</a>
+        <a href="https://line.me/R/ti/p/%40480glfwi" class="btn solid sm" style="margin-top:24px">透過 LINE 洽詢合作</a>
       </div>
       <div class="mv-box">
         <p class="mv-lbl">公司資訊</p>
